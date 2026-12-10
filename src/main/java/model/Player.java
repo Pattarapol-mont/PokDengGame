@@ -24,20 +24,6 @@ public abstract class Player implements Actionable{
         turnFinished = false;
     }
 
-    public void placeBet(int amount) {
-        if (amount <= 0 || amount > balance) {
-            throw new IllegalArgumentException("Invalid bet amount: " + amount);
-        }
-        balance -= amount;
-    }
-
-    public void receiveMoney(int amount) {
-        if (amount < 0) {
-            throw new IllegalArgumentException("Received amount cannot be negative.");
-        }
-        balance += amount;
-    }
-
     public boolean canSurrender(int currentBet) {
         return hand.getCardCount() == 2 && currentBet >= 100 && !turnFinished;
     }
@@ -82,4 +68,7 @@ public abstract class Player implements Actionable{
         return balance <= 0;
     }
 
+    public void adjustBalance(int amount) {
+        this.balance = Math.max(0, this.balance + amount);
+    }
 }

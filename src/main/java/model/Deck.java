@@ -31,6 +31,9 @@ public class Deck {
     }
 
     public Card draw() {
-        return null;
+        if (cards.isEmpty()) {
+            throw new IllegalStateException("No cards left in the deck.");
+        }
+        return cards.remove(cards.size() - 1);
     }
 }

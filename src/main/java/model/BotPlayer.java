@@ -21,7 +21,7 @@ public class BotPlayer extends Player {
     }
     @Override
     public void takeTurn(Deck deck) {
-        if (turnFinished) {
+        if (turnFinished || getHand().getCardCount() >= 3) {
             return;
         }
         int points = getHand().calculatePoints();
