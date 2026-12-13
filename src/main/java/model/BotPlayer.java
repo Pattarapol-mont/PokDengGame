@@ -7,6 +7,7 @@ public class BotPlayer extends Player {
     private int currentBet;
 
     public BotPlayer(String name, int initialBalance) {
+
         this(name, initialBalance, new Random());
     }
 

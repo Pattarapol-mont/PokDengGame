@@ -30,10 +30,9 @@ tasks.test {
     useJUnitPlatform()
 }
 
-// เพิ่มส่วนนี้สำหรับสร้างไฟล์ .jar ที่รันนอก IntelliJ ได้ (Fat Jar)
 tasks.jar {
     manifest {
-        attributes["Main-Class"] = "PokDengGame.Main"
+        attributes["Main-Class"] = "ui.MainApp"
     }
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     from(configurations.runtimeClasspath.get().map { if (it.isDirectory) it else zipTree(it) })

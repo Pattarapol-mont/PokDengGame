@@ -1,0 +1,200 @@
+@startuml
+abstract class model.Player {
+- String name
+- int balance
+- Hand hand
+# boolean surrendered
+# boolean turnFinished
++ <<Create>> Player(String,int)
++ void prepareForNewRound()
++ boolean canSurrender(int)
++ void hit(Card)
++ void stay()
++ void surrender()
++ {abstract}void takeTurn(Deck)
++ String getName()
++ int getBalance()
++ Hand getHand()
++ boolean isSurrendered()
++ boolean isTurnFinished()
++ boolean isOutOfMoney()
++ void adjustBalance(int)
+}
+
+
+class model.HumanPlayer {
++ <<Create>> HumanPlayer(String,int)
++ void takeTurn(Deck)
+}
+
+class model.Deck {
+- List<Card> cards
++ <<Create>> Deck()
++ void reset()
++ void shuffle()
++ int remainingCards()
++ Card draw()
+}
+
+
+enum model.Rank {
++  ACE
++  TWO
++  THREE
++  FOUR
++  FIVE
++  SIX
++  SEVEN
++  EIGHT
++  NINE
++  TEN
++  JACK
++  QUEEN
++  KING
+- int point
+- int sequenceValue
+~ <<Create>> Rank(int,int)
++ int getPoint()
++ int getSequenceValue()
++ boolean isFaceCard()
+}
+
+
+class model.Card {
+- Suit suit
+- Rank rank
++ <<Create>> Card(Suit,Rank)
++ Suit getSuit()
++ Rank getRank()
++ int getPoint()
++ int getSequenceValue()
++ String getImageFileName()
++ String toString()
++ boolean equals(Object)
+}
+
+
+interface model.Actionable {
+~ void hit(Card)
+~ void stay()
+~ void surrender()
+}
+
+class logic.HandResult {
+- HandRank rank
+- int points
++ <<Create>> HandResult(HandRank,int)
++ HandRank getRank()
++ int getPoints()
++ boolean isPok()
++ int compareTo(HandResult)
++ String toString()
+}
+
+
+class model.Hand {
+- {static} int MAX_CARDS
+- List<Card> cards
++ <<Create>> Hand()
++ void addCard(Card)
++ void clear()
++ List<Card> getCards()
++ int getCardCount()
++ int calculatePoints()
++ String toString()
+}
+
+
+class logic.GameEngine {
++ {static} int INITIAL_BALANCE
++ {static} int STANDARD_BET
++ {static} int MIN_BET
+- HumanPlayer humanPlayer
+- BotPlayer botPlayer
+- Deck deck
+- int currentBet
+- int roundNumber
+- boolean roundActive
+- RoundOutcome lastOutcome
+- String lastSummary
++ <<Create>> GameEngine(String)
++ void startNewRound()
++ void processHumanAction(TurnAction)
+- void processBotTurnAndFinish()
++ void resolveShowdown()
++ boolean canHumanSurrender()
++ boolean isGameOver()
++ String getFinalWinnerName()
++ HumanPlayer getHumanPlayer()
++ BotPlayer getBotPlayer()
++ int getCurrentBet()
++ int getRoundNumber()
++ boolean isRoundActive()
++ RoundOutcome getLastOutcome()
++ String getLastSummary()
+}
+
+
+enum logic.TurnAction {
++  HIT
++  STAY
++  SURRENDER
+}
+
+enum logic.RoundOutcome {
++  PLAYER_WIN
++  BOT_WIN
++  TIE
++  PLAYER_SURRENDER
++  BOT_SURRENDER
+}
+
+enum model.Suit {
++  SPADE
++  HEART
++  DIAMOND
++  CLUB
+}
+
+enum logic.HandRank {
++  POK_NINE
++  POK_EIGHT
++  THREE_OF_A_KIND
++  STRAIGHT_FLUSH
++  STRAIGHT
++  THREE_YELLOW
++  NORMAL
+- int priority
+- String displayName
+~ <<Create>> HandRank(int,String)
++ int getPriority()
++ String getDisplayName()
+}
+
+
+class model.BotPlayer {
+- Random random
+- int currentBet
++ <<Create>> BotPlayer(String,int)
++ <<Create>> BotPlayer(String,int,Random)
++ void setCurrentBet(int)
++ void takeTurn(Deck)
+}
+
+
+class logic.HandEvaluator {
+- <<Create>> HandEvaluator()
++ {static} HandResult evaluate(Hand)
+- {static} boolean isThreeOfAKind(List<Card>)
+- {static} boolean isFlush(List<Card>)
+- {static} boolean isStraight(List<Card>)
+- {static} boolean isThreeYellow(List<Card>)
+}
+
+
+
+model.Actionable <|.. model.Player
+model.Player <|-- model.HumanPlayer
+logic.Comparable <|.. logic.HandResult
+model.Player <|-- model.BotPlayer
+@enduml

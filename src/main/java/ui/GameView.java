@@ -87,7 +87,7 @@ public class GameView extends BorderPane {
         stayButton = createActionButton("อยู่ (STAY)", "#16a34a");
         surrenderButton = createActionButton("ยอมแพ้ (SURRENDER)", "#dc2626");
         nextRoundButton = createActionButton("เริ่มตาถัดไป", "#d97706");
-        newGameButton = createActionButton("เริ่มเกมใหม่ (1,000 บาท)", "#7c3aed");
+        newGameButton = createActionButton("เริ่มเกมใหม่", "#7c3aed");
 
         setupButtonHandlers();
 
