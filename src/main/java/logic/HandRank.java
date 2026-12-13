@@ -6,7 +6,7 @@ public enum HandRank {
     THREE_OF_A_KIND(5, "ตอง"),
     STRAIGHT_FLUSH(4, "สเตรทฟลัช"),
     STRAIGHT(3, "เรียง"),
-    THREE_YELLOW(2, "เซียน / สามเหลือง"),
+    THREE_YELLOW(2, "ไพ่หน้า 3 ใบ"),
     NORMAL(1, "ไพ่ธรรมดา");
 
     private final int priority;

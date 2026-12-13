@@ -34,6 +34,6 @@ public class HandResult implements Comparable<HandResult>{
         if (rank == HandRank.NORMAL) {
             return points + " แต้ม";
         }
-        return rank.getDisplayName() + " (" + points + " แต้ม)";
+        return rank.getDisplayName() ;
     }
 }

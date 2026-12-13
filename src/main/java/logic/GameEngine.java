@@ -54,31 +54,23 @@ public class GameEngine {
         lastOutcome = null;
         lastSummary = "";
 
-        // รีเซ็ตไพ่และสถานะ surrendered / turnFinished ของทั้งสองฝ่าย
         humanPlayer.prepareForNewRound();
         botPlayer.prepareForNewRound();
 
-        // รีเซ็ตและสับสำรับไพ่ใหม่ (ใน deck.reset() มีเรียก shuffle() ให้แล้ว)
         deck.reset();
 
-        // คำนวณยอดเดิมพันของรอบนี้ (ปกติ 100 แต่ถ้าฝ่ายใดฝ่ายหนึ่งเหลือ 50 จะลง 50)
         int maxPossibleBet = Math.min(humanPlayer.getBalance(), botPlayer.getBalance());
         currentBet = (maxPossibleBet == MIN_BET) ? MIN_BET : STANDARD_BET;
         botPlayer.setCurrentBet(currentBet);
 
-        // แจกไพ่เริ่มต้นคนละ 2 ใบ (สลับกันแจกทีละใบ)
         humanPlayer.getHand().addCard(deck.draw());
         botPlayer.getHand().addCard(deck.draw());
         humanPlayer.getHand().addCard(deck.draw());
         botPlayer.getHand().addCard(deck.draw());
 
-        // เช็กป๊อก 8 / ป๊อก 9 ทันทีหลังแจกครบ 2 ใบ
         HandResult humanResult = HandEvaluator.evaluate(humanPlayer.getHand());
         HandResult botResult = HandEvaluator.evaluate(botPlayer.getHand());
 
-        if (humanResult.isPok() || botResult.isPok()) {
-            resolveShowdown();
-        }
     }
 
     public void processHumanAction(TurnAction action) {
@@ -116,8 +108,7 @@ public class GameEngine {
 
     private void processBotTurnAndFinish() {
         botPlayer.setCurrentBet(currentBet);
-        botPlayer.takeTurn(deck); // บอทตัดสินใจและเรียก hit(deck.draw()), stay() หรือ surrender() เอง
-
+        botPlayer.takeTurn(deck);
         if (botPlayer.isSurrendered()) {
             int penalty = currentBet / 2;
             botPlayer.adjustBalance(-penalty);

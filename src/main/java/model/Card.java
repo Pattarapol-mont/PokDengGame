@@ -26,7 +26,7 @@ public class Card {
     }
 
     public String getImageFileName() {
-        return suit.name() + "_" + rank.name() + ".png";
+        return suit.name() + "_" + rank.name() + ".jpg";
     }
 
     @Override
