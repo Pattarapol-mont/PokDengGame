@@ -115,8 +115,8 @@ public class CardView extends StackPane {
         if (faceUp && card != null) {
             Image frontImage = loadImage(card.getImageFileName());
             imageView.setImage(frontImage);
-            imageView.setFitWidth(CARD_WIDTH - 4);
-            imageView.setFitHeight(CARD_HEIGHT - 4);
+            imageView.setFitWidth(CARD_WIDTH-4);
+            imageView.setFitHeight(CARD_HEIGHT-4);
             imageView.setPreserveRatio(true);
         } else {
             Image backImage = loadImage("BACK.jpg");

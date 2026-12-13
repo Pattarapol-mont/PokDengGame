@@ -67,10 +67,6 @@ public class GameEngine {
         botPlayer.getHand().addCard(deck.draw());
         humanPlayer.getHand().addCard(deck.draw());
         botPlayer.getHand().addCard(deck.draw());
-
-        HandResult humanResult = HandEvaluator.evaluate(humanPlayer.getHand());
-        HandResult botResult = HandEvaluator.evaluate(botPlayer.getHand());
-
     }
 
     public void processHumanAction(TurnAction action) {
@@ -161,8 +157,6 @@ public class GameEngine {
         }
         return !humanPlayer.isOutOfMoney() ? humanPlayer.getName() : botPlayer.getName();
     }
-
-    // --- Getters ---
 
     public HumanPlayer getHumanPlayer() {
         return humanPlayer;

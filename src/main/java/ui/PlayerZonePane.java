@@ -137,7 +137,7 @@ public class PlayerZonePane extends VBox {
         }
 
         if (player.isSurrendered()) {
-            handStatusLabel.setText("หมอบ / ยอมแพ้ (Surrender)");
+            handStatusLabel.setText("ยอมแพ้ (Surrender)");
             return;
         }
 

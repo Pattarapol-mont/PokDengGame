@@ -16,7 +16,7 @@ public class MainApp extends Application{
     @Override
     public void start(Stage primaryStage) {
         this.primaryStage = primaryStage;
-        primaryStage.setTitle("Pok Deng 1v1 - ป๊อกเด้ง");
+        primaryStage.setTitle("Pok Deng 1v1");
         primaryStage.setMinWidth(860);
         primaryStage.setMinHeight(760);
 
